@@ -299,9 +299,9 @@
           var dx = p.x - ptr.x, dy = p.y - ptr.y, d = Math.sqrt(dx * dx + dy * dy);
           if (d < R) { var f = (1 - d / R) * (1 - d / R) * ptr.on; b = Math.min(1, b + f * 0.55); hf = Math.min(1, f * 1.6); px -= dx * f * 0.32; py -= dy * f * 0.32; }
         }
-        var g = b * b, rw = CELL * (0.15 + b * 0.12), rh = rw * 1.7;
+        var g = b * b, rw = CELL * (0.13 + b * 0.12), rh = rw * 1.7;
         var cr = 86 + 154 * g, cg = 212 + 30 * g, cb = 168 + 30 * g;
-        ctx.fillStyle = 'rgba(' + Math.round(cr) + ',' + Math.round(cg) + ',' + Math.round(cb) + ',' + (0.14 + b * 0.8).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(' + Math.round(cr) + ',' + Math.round(cg) + ',' + Math.round(cb) + ',' + (0.08 + b * 0.78).toFixed(3) + ')';
         ctx.beginPath();
         if (hf > 0.3) {
           var rs = Math.sin(p.i * 7.13 + p.j * 3.71 + Math.floor(wt * 0.0035 + p.s * 7) * 1.618) * 9631.7; rs -= Math.floor(rs);
@@ -331,7 +331,7 @@
     var cv = document.createElement('canvas');
     cv.className = 'fx-field';
     cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:1;-webkit-mask-image:' + mask + ';mask-image:' + mask + ';';
+    cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.7;-webkit-mask-image:' + mask + ';mask-image:' + mask + ';';
     [].forEach.call(host.children, function (c) { if (getComputedStyle(c).position === 'static') { c.style.position = 'relative'; c.style.zIndex = '1'; } });
     host.insertBefore(cv, host.firstChild);
     startField(cv);
@@ -361,7 +361,7 @@
     var main = document.querySelector('main');
     if (main && !main.querySelector('canvas')) {
       var hero = main.querySelector('section');
-      if (hero && hero.querySelector('h1')) addField(hero, 'radial-gradient(ellipse 110% 110% at 45% 40%,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.35) 72%,transparent 96%)');
+      if (hero && hero.querySelector('h1')) addField(hero, 'radial-gradient(ellipse 95% 100% at 50% 40%,#000 45%,transparent 90%)');
     }
   }
 
